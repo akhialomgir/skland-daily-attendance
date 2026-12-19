@@ -321,3 +321,16 @@ SKLAND_ANONYMOUS=true
 ## License
 
 MIT
+
+### Cloudflare 私有干员名单服务
+
+需要为兑换提醒提供名单时，使用锁定依赖构建 Cloudflare Worker。设置 SKLAND_KV_ID 为已有签到 KV 的命名空间 ID，执行以下步骤。请在 Worker Secrets 中保留 SKLAND_TOKENS。
+
+```sh
+pnpm install --frozen-lockfile
+NITRO_PRESET=cloudflare_module pnpm build
+node scripts/prepare-roster.mjs
+pnpm exec wrangler deploy -c .output/server/wrangler.json --keep-vars
+```
+
+消费方通过 Cloudflare Service Binding 绑定命名入口 Roster，调用 owned() 获取干员 ID、名称、签到状态和读取时间。仅支持单个令牌，多个明日方舟角色时使用默认角色。不要公开此绑定的返回值。升级 Nitro 后需复查输出分块和导出名。

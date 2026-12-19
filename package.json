@@ -7,7 +7,7 @@
   "description": "森空岛每日签到",
   "license": "MIT",
   "scripts": {
-    "build": "nitro build",
+    "build": "nitro build && node scripts/prepare-roster.mjs",
     "dev": "nitro dev",
     "preview": "node .output/server/index.mjs",
     "action": "node scripts/action.mjs",

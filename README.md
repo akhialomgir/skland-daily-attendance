@@ -324,12 +324,11 @@ MIT
 
 ### Cloudflare 私有干员名单服务
 
-需要为兑换提醒提供名单时，使用锁定依赖构建 Cloudflare Worker。设置 SKLAND_KV_ID 为已有签到 KV 的命名空间 ID，执行以下步骤。请在 Worker Secrets 中保留 SKLAND_TOKENS。
+需要为兑换提醒提供名单时，使用锁定依赖构建 Cloudflare Worker。本地部署时设置 SKLAND_KV_ID 为已有签到 KV 的命名空间 ID，Workers Builds 可沿用原有绑定，执行以下步骤。请在 Worker Secrets 中保留 SKLAND_TOKENS。
 
 ```sh
 pnpm install --frozen-lockfile
 NITRO_PRESET=cloudflare_module pnpm build
-node scripts/prepare-roster.mjs
 pnpm exec wrangler deploy -c .output/server/wrangler.json --keep-vars
 ```
 
